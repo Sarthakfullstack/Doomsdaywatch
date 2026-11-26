@@ -3,411 +3,377 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
-  <title>The Road to Doom | Ultimate MCU & Multiverse Preparation Guide</title>
-  <head>
-  <meta charset="UTF-8" />
-  <title>Doomsday Watch</title>
+  <title>The Road to Doom — MCU &amp; Multiverse Watch Tracker</title>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <meta name="description" content="Release and chronological MCU watch tracker, essential multiverse series, and comic lore dossier for Avengers: Doomsday."/>
 
-  <!-- Favicon (Browser Tab Icon) -->
-  <link rel="icon" type="image/png" href="favicon.png" />
-</head>
-  <meta name="description" content="Your curated preparation guide for Avengers: Doomsday — complete chronological MCU watch order, essential multiverse series, and comic lore."/>
-  
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            doom: {
-              bg: '#060a08',
-              dark: '#090e0b',
-              card: '#0e1612',
-              border: '#1a2c22',
-              green: '#10b981',
-              bright: '#4ade80',
-              gold: '#f59e0b',
-              muted: '#7d9688'
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Google Fonts & Custom CSS -->
   <link rel="stylesheet" href="styles.css"/>
 </head>
-<body class="min-h-screen text-[var(--foreground)] antialiased relative selection:bg-green-600 selection:text-white pb-20">
+<body class="min-h-screen antialiased selection:bg-[#34a86e]/30 selection:text-[#ededed]">
 
-  <!-- Ambient Glow & Vignette -->
-  <div aria-hidden="true" class="doom-ambient"></div>
-  <div aria-hidden="true" class="doom-vignette"></div>
-
-  <!-- Confetti Canvas -->
-  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
-
-  <!-- Global Toast Notification -->
-  <div id="global-toast" class="fixed bottom-6 right-6 z-50 bg-emerald-950/95 border border-green-500/80 text-green-300 px-5 py-3 rounded-xl shadow-2xl text-xs font-semibold tracking-wide transition-all duration-300 opacity-0 translate-y-4 pointer-events-none flex items-center gap-2">
-    <span>👑</span>
-    <span>Notification message</span>
+  <!-- Global Toast -->
+  <div id="global-toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 rounded-[10px] bg-[#19191b] border border-[rgba(237,237,237,0.14)] text-[#ededed] px-4 py-2.5 text-[13px] font-normal shadow-lg ui-transition opacity-0 translate-y-2 pointer-events-none flex items-center gap-2.5">
+    <span class="w-1.5 h-1.5 rounded-full bg-[#34a86e] shrink-0"></span>
+    <span id="global-toast-text">Progress saved</span>
   </div>
 
-  <!-- Master Container -->
-  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-drawer-overlay" onclick="window.toggleMobileSidebar(false)" class="fixed inset-0 z-40 bg-black/60 hidden lg:hidden"></div>
 
-    <!-- Header Section -->
-    <header class="text-center mb-8">
-      <!-- Doom Mask Emblem / Interactive Logo -->
-      <div class="flex justify-center mb-4">
-        <div 
-          id="doom-logo-container"
-          onclick="window.handleDoomMaskClick()" 
-          title="Click the Doom Mask (Secret Easter Egg!)"
-          class="cursor-pointer select-none transition-transform duration-300 hover:scale-105 active:scale-95 group relative">
-          
-          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-b from-emerald-900/40 to-black border-2 border-green-500/50 flex items-center justify-center shadow-xl shadow-green-950/50 group-hover:border-green-400 group-hover:shadow-green-500/30">
-            <!-- Stylized Doctor Doom Mask SVG -->
-            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-green-400 drop-shadow-[0_0_12px_rgba(74,222,128,0.6)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 6v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V6l-8-4z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 10h.01M15 10h.01M9 14h6M9 17h6M12 6v4"/>
-            </svg>
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-[260px] bg-[#0f0f10] border-r border-[rgba(237,237,237,0.08)] flex flex-col justify-between p-4 -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen ui-transition shrink-0 no-print">
+      <div class="space-y-6 overflow-y-auto pr-0.5">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              id="doom-logo-container"
+              onclick="window.handleDoomMaskClick()"
+              title="The Road to Doom"
+              class="w-8 h-8 rounded-[8px] bg-[#19191b] border border-[rgba(237,237,237,0.08)] flex items-center justify-center text-[#34a86e] hover:border-[rgba(237,237,237,0.18)] active:scale-[0.97] ui-transition shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 6v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V6l-8-4z"/>
+                <path d="M9 10h.01M15 10h.01M9.5 15h5"/>
+              </svg>
+            </button>
+            <div class="min-w-0">
+              <div class="text-[15px] font-semibold text-[#ededed] leading-tight truncate">The Road to Doom</div>
+              <div class="text-[11px] font-mono-tabular text-[#85858b] mt-0.5">Dec 18, 2026</div>
+            </div>
           </div>
-          <span class="text-[9px] uppercase tracking-widest text-emerald-400/60 block mt-1 font-mono">LATVERIA • EARTH-616</span>
-        </div>
-      </div>
-
-      <h1 class="doom-title text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-green-400 to-amber-300 doom-text-glow">
-        THE ROAD TO DOOM
-      </h1>
-      <p class="text-xs sm:text-sm text-[var(--doom-muted)] mt-2 font-medium tracking-wide">
-        The Definitive MCU & Multiverse Preparation Guide for <span class="text-green-400 font-semibold">Avengers: Doomsday</span>
-      </p>
-
-      <!-- Quick Control Buttons -->
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
-        <button 
-          type="button" 
-          id="toggle-sound-btn" 
-          onclick="window.toggleSound()"
-          class="inline-flex items-center px-3 py-1.5 rounded-lg border border-[var(--doom-border)] bg-[var(--doom-card)] hover:border-green-500/60 transition-colors">
-          <span class="text-green-400">🔊 SFX On</span>
-        </button>
-
-        <button 
-          type="button" 
-          id="toggle-ambient-btn" 
-          onclick="window.toggleAmbientMusic()"
-          class="inline-flex items-center px-3 py-1.5 rounded-lg border border-[var(--doom-border)] bg-[var(--doom-card)] hover:border-amber-500/60 transition-colors">
-          <span class="text-emerald-300/70">🌌 Latveria Ambiance: Muted</span>
-        </button>
-
-        <button 
-          type="button" 
-          id="toggle-spoilers-btn" 
-          onclick="window.toggleSpoilers()"
-          class="inline-flex items-center px-3 py-1.5 rounded-lg border border-[var(--doom-border)] bg-[var(--doom-card)] hover:border-green-500/60 transition-colors">
-          <span class="text-green-400">🛡️ Spoilers: Visible</span>
-        </button>
-
-        <button 
-          type="button" 
-          onclick="window.openBackupModal()"
-          class="inline-flex items-center px-3 py-1.5 rounded-lg border border-[var(--doom-border)] bg-[var(--doom-card)] text-emerald-300/80 hover:border-green-500/60 transition-colors">
-          <span>💾 Backup & Sync</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Real-time Live Countdown to Avengers: Doomsday -->
-    <section class="mb-8">
-      <div class="doom-card rounded-2xl p-5 sm:p-6 border border-green-500/30 text-center relative overflow-hidden bg-gradient-to-b from-emerald-950/40 via-[var(--doom-card)] to-[var(--doom-dark)]">
-        <p class="text-[11px] uppercase tracking-widest text-[var(--doom-muted)] font-semibold mb-3 flex items-center justify-center gap-2">
-          <span>⏳</span> COUNTDOWN TO AVENGERS: DOOMSDAY (DECEMBER 18, 2026)
-        </p>
-
-        <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
-          <div class="bg-black/50 border border-[var(--doom-border)] rounded-xl p-2 sm:p-3">
-            <span id="countdown-days" class="block doom-display text-2xl sm:text-4xl font-bold text-green-400 tabular-nums">--</span>
-            <span class="text-[9px] uppercase tracking-wider text-[var(--doom-muted)]">Days</span>
-          </div>
-          <div class="bg-black/50 border border-[var(--doom-border)] rounded-xl p-2 sm:p-3">
-            <span id="countdown-hours" class="block doom-display text-2xl sm:text-4xl font-bold text-green-400 tabular-nums">--</span>
-            <span class="text-[9px] uppercase tracking-wider text-[var(--doom-muted)]">Hours</span>
-          </div>
-          <div class="bg-black/50 border border-[var(--doom-border)] rounded-xl p-2 sm:p-3">
-            <span id="countdown-mins" class="block doom-display text-2xl sm:text-4xl font-bold text-green-400 tabular-nums">--</span>
-            <span class="text-[9px] uppercase tracking-wider text-[var(--doom-muted)]">Minutes</span>
-          </div>
-          <div class="bg-black/50 border border-[var(--doom-border)] rounded-xl p-2 sm:p-3">
-            <span id="countdown-secs" class="block doom-display text-2xl sm:text-4xl font-bold text-green-400 tabular-nums">--</span>
-            <span class="text-[9px] uppercase tracking-wider text-[var(--doom-muted)]">Seconds</span>
-          </div>
+          <button type="button" onclick="window.toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-[6px] text-[#85858b] hover:text-[#ededed]" aria-label="Close navigation">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
         </div>
 
-        <!-- Live Runtime Stats Bar -->
-        <div class="mt-5 pt-4 border-t border-[var(--doom-border)]">
-          <div class="flex flex-wrap items-center justify-between text-xs text-[var(--doom-muted)] mb-2">
-            <span class="flex items-center gap-1.5 font-medium text-emerald-300">
-              <span>📊 Global Progress:</span>
-              <strong id="stat-watched-count" class="text-white">0 / 45</strong>
-              <span id="stat-percentage" class="text-green-400 font-bold ml-1">(0%)</span>
-            </span>
-            <span id="stat-remaining-time" class="tabular-nums text-amber-400 font-medium">0h 0m left</span>
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary">
+          <div class="px-2 mb-2 text-[12px] font-medium text-[#85858b]">Tracker</div>
+          <div class="space-y-1">
+            <button type="button" data-tab="watchlist" onclick="window.switchTab('watchlist')" class="nav-tab-btn w-full h-9 px-2.5 rounded-[8px] flex items-center justify-between text-[14px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] ui-transition">
+              <span class="flex items-center gap-2.5 truncate">
+                <svg class="w-4 h-4 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <span class="truncate">Watchlist</span>
+              </span>
+              <span id="nav-watchlist-count" class="text-[12px] font-mono-tabular text-[#85858b]">64</span>
+            </button>
+
+            <button type="button" data-tab="fasttrack" onclick="window.switchTab('fasttrack')" class="nav-tab-btn w-full h-9 px-2.5 rounded-[8px] flex items-center justify-between text-[14px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] ui-transition">
+              <span class="flex items-center gap-2.5 truncate">
+                <svg class="w-4 h-4 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span class="truncate">Fast track</span>
+              </span>
+              <span id="nav-fasttrack-count" class="text-[12px] font-mono-tabular text-[#85858b]">11</span>
+            </button>
+
+            <button type="button" data-tab="wall" onclick="window.switchTab('wall')" class="nav-tab-btn w-full h-9 px-2.5 rounded-[8px] flex items-center justify-between text-[14px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] ui-transition">
+              <span class="flex items-center gap-2.5 truncate">
+                <svg class="w-4 h-4 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>
+                <span class="truncate">Stub wall</span>
+              </span>
+              <span id="nav-stub-count" class="text-[12px] font-mono-tabular text-[#85858b]">0</span>
+            </button>
+
+            <button type="button" data-tab="badges" onclick="window.switchTab('badges')" class="nav-tab-btn w-full h-9 px-2.5 rounded-[8px] flex items-center justify-between text-[14px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] ui-transition">
+              <span class="flex items-center gap-2.5 truncate">
+                <svg class="w-4 h-4 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <span class="truncate">Badges</span>
+              </span>
+              <span id="nav-badges-count" class="text-[12px] font-mono-tabular text-[#85858b]">0/12</span>
+            </button>
           </div>
 
-          <div class="h-2 w-full rounded-full bg-[var(--doom-dark)] border border-[var(--doom-border)] overflow-hidden">
-            <div id="global-progress-fill" class="h-full bg-gradient-to-r from-emerald-600 via-green-500 to-amber-400 transition-all duration-700" style="width: 0%"></div>
+          <div class="px-2 mt-6 mb-2 text-[12px] font-medium text-[#85858b]">Dossier</div>
+          <div class="space-y-1">
+            <button type="button" data-tab="doomsday" onclick="window.switchTab('doomsday')" class="nav-tab-btn w-full h-9 px-2.5 rounded-[8px] flex items-center gap-2.5 text-[14px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] ui-transition">
+              <svg class="w-4 h-4 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+              <span class="truncate">Doomsday dossier</span>
+            </button>
+
+            <button type="button" data-tab="characters" onclick="window.switchTab('characters')" class="nav-tab-btn w-full h-9 px-2.5 rounded-[8px] flex items-center gap-2.5 text-[14px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] ui-transition">
+              <svg class="w-4 h-4 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="truncate">Characters</span>
+            </button>
+
+            <button type="button" data-tab="lore" onclick="window.switchTab('lore')" class="nav-tab-btn w-full h-9 px-2.5 rounded-[8px] flex items-center gap-2.5 text-[14px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] ui-transition">
+              <svg class="w-4 h-4 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span class="truncate">Comic lore</span>
+            </button>
+
+            <button type="button" data-tab="creator" onclick="window.switchTab('creator')" class="nav-tab-btn w-full h-9 px-2.5 rounded-[8px] flex items-center gap-2.5 text-[14px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] ui-transition">
+              <svg class="w-4 h-4 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="truncate">Creator</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Live Countdown & Controls -->
+      <div class="pt-4 border-t border-[rgba(237,237,237,0.08)] space-y-4">
+        <!-- Mini Progress -->
+        <div class="px-2 space-y-2">
+          <div class="flex items-center justify-between text-[12px]">
+            <span class="text-[#85858b]">Progress</span>
+            <span id="sidebar-percentage" class="font-mono-tabular text-[#ededed]">0%</span>
+          </div>
+          <div class="h-1.5 w-full rounded-full bg-[#19191b] overflow-hidden">
+            <div id="global-progress-fill" class="h-full bg-[#34a86e] transition-[width] duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-mono-tabular text-[#85858b]">
+            <span id="sidebar-countdown-inline">--d --h --m</span>
+            <span id="stat-watched-time">0h 0m watched</span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Master Navigation Tabs -->
-    <nav class="mb-8 overflow-x-auto pb-1" aria-label="Main Navigation">
-      <div class="flex items-center gap-1.5 bg-[var(--doom-card)] border border-[var(--doom-border)] p-1.5 rounded-xl min-w-max">
-        <button 
-          type="button" 
-          data-tab="watchlist"
-          onclick="window.switchTab('watchlist')" 
-          class="nav-tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-all bg-green-600 text-white shadow-lg shadow-green-600/30">
-          🎬 Watch Tracker
-        </button>
-
-        <button 
-          type="button" 
-          data-tab="fasttrack"
-          onclick="window.switchTab('fasttrack')" 
-          class="nav-tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-all text-emerald-300/70 hover:text-green-400">
-          ⚡ Fast Track (10)
-        </button>
-
-        <button 
-          type="button" 
-          data-tab="doomsday"
-          onclick="window.switchTab('doomsday')" 
-          class="nav-tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-all text-emerald-300/70 hover:text-green-400">
-          🏛️ Doomsday Dossier
-        </button>
-
-        <button 
-          type="button" 
-          data-tab="characters"
-          onclick="window.switchTab('characters')" 
-          class="nav-tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-all text-emerald-300/70 hover:text-green-400">
-          🦸‍♂️ Multiverse Matrix
-        </button>
-
-        <button 
-          type="button" 
-          data-tab="wall"
-          onclick="window.switchTab('wall')" 
-          class="nav-tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-all text-emerald-300/70 hover:text-green-400">
-          🎟️ Stub Wall
-        </button>
-
-        <button 
-          type="button" 
-          data-tab="badges"
-          onclick="window.switchTab('badges')" 
-          class="nav-tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-all text-emerald-300/70 hover:text-green-400">
-          🏆 Badges
-        </button>
-
-        <button 
-          type="button" 
-          data-tab="lore"
-          onclick="window.switchTab('lore')" 
-          class="nav-tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-all text-emerald-300/70 hover:text-green-400">
-          📜 Comic Lore
-        </button>
-
-        <button 
-          type="button" 
-          data-tab="creator"
-          onclick="window.switchTab('creator')" 
-          class="nav-tab-btn px-3.5 py-2 text-xs font-semibold rounded-lg transition-all text-amber-400/90 hover:text-amber-300">
-          👤 Creator
-        </button>
-      </div>
-    </nav>
-
-    <!-- TAB 1: WATCHLIST TRACKER -->
-    <div id="tab-panel-watchlist" class="tab-content-panel space-y-6">
-      <!-- Search and Controls Bar -->
-      <div class="doom-card rounded-xl p-4 border border-[var(--doom-border)] space-y-3">
-        <div class="flex flex-wrap items-center gap-3">
-          <!-- Search Input -->
-          <div class="relative flex-1 min-w-[200px]">
-            <input 
-              type="search" 
-              id="title-search-input"
-              oninput="window.handleSearch(event)"
-              placeholder="Search movies, series, characters, themes..." 
-              class="w-full bg-[var(--doom-dark)] border border-[var(--doom-border)] rounded-lg pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder:text-[var(--doom-muted)] focus:border-green-500 outline-none transition-colors"
-            />
-            <svg class="w-4 h-4 text-[var(--doom-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-          </div>
-
-          <!-- Unwatched Toggle Button -->
-          <button 
-            type="button" 
-            onclick="window.toggleUnwatched()" 
-            class="px-3.5 py-2 rounded-lg border border-[var(--doom-border)] bg-[var(--doom-dark)] text-xs font-medium text-emerald-300 hover:border-green-500/60 flex items-center gap-1.5 transition-colors">
-            <span>👁️</span> Unwatched Only
+        <!-- Utility Controls -->
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" id="toggle-sound-btn" onclick="window.toggleSound()" class="h-8 px-2.5 rounded-[8px] bg-[#19191b] border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] text-[12px] text-[#a1a1a6] hover:text-[#ededed] flex items-center gap-1.5 ui-transition">
+            <svg class="w-3.5 h-3.5 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span>SFX on</span>
           </button>
 
-          <!-- Sorting Select Dropdown -->
-          <div class="relative min-w-[140px]">
-            <select 
-              id="sorting-select"
-              onchange="window.setSortOrder(this.value)"
-              class="w-full bg-[var(--doom-dark)] border border-[var(--doom-border)] rounded-lg px-3 py-2 text-xs text-emerald-300 focus:border-green-500 outline-none appearance-none cursor-pointer">
-              <option value="release">📅 Release Order</option>
-              <option value="story">📖 Story / Chronological</option>
-              <option value="newest">✨ Newest First</option>
-              <option value="title">🔤 Title A-Z</option>
-            </select>
+          <button type="button" id="toggle-ambient-btn" onclick="window.toggleAmbientMusic()" class="h-8 px-2.5 rounded-[8px] bg-[#19191b] border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] text-[12px] text-[#a1a1a6] hover:text-[#ededed] flex items-center gap-1.5 ui-transition">
+            <svg class="w-3.5 h-3.5 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Drone off</span>
+          </button>
+
+          <button type="button" id="toggle-spoilers-btn" onclick="window.toggleSpoilers()" class="h-8 px-2.5 rounded-[8px] bg-[#19191b] border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] text-[12px] text-[#a1a1a6] hover:text-[#ededed] flex items-center gap-1.5 ui-transition">
+            <svg class="w-3.5 h-3.5 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Spoilers</span>
+          </button>
+
+          <button type="button" onclick="window.openBackupModal()" class="h-8 px-2.5 rounded-[8px] bg-[#19191b] border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] text-[12px] text-[#a1a1a6] hover:text-[#ededed] flex items-center gap-1.5 ui-transition">
+            <svg class="w-3.5 h-3.5 shrink-0 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span>Backup</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Mobile Top Bar -->
+      <header class="lg:hidden h-14 px-4 border-b border-[rgba(237,237,237,0.08)] bg-[#0f0f10] flex items-center justify-between sticky top-0 z-30 no-print">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="window.toggleMobileSidebar(true)" class="p-2 -ml-2 rounded-[8px] text-[#a1a1a6] hover:text-[#ededed]" aria-label="Open navigation">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <span class="text-[15px] font-semibold text-[#ededed]">The Road to Doom</span>
+        </div>
+        <span id="mobile-countdown-chip" class="text-[12px] font-mono-tabular text-[#a1a1a6]">Dec 18, 2026</span>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- View Header -->
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 id="page-view-title" class="text-[28px] sm:text-[32px] font-medium text-[#ededed] leading-[1.15] tracking-[-0.015em]">Watchlist</h1>
+            <p id="page-view-subtitle" class="text-[14px] text-[#a1a1a6] mt-1">All MCU films, legacy crossovers, and required multiverse series ahead of Avengers: Doomsday</p>
+          </div>
+          <div class="flex items-center gap-2 text-[12px] font-mono-tabular text-[#85858b]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#34a86e]"></span>
+            <span id="doomsday-days-banner">Release: Dec 18, 2026</span>
           </div>
         </div>
 
-        <!-- Filter Presets Buttons -->
-        <div id="filter-buttons-container" class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--doom-border)]">
-          <!-- Dynamic Filter Buttons generated by app.js -->
+        <!-- Telemetry Summary Strip (Numbers only, equal height) -->
+        <section aria-label="Watchlist telemetry" class="grid grid-cols-2 lg:grid-cols-4 gap-3 no-print">
+          <div class="surface-card rounded-[12px] p-4 flex flex-col justify-between gap-2">
+            <span class="text-[12px] text-[#85858b]">Titles watched</span>
+            <div>
+              <div id="stat-watched-count" class="text-[26px] font-medium text-[#ededed] tabular-nums leading-none">0 / 64</div>
+              <div id="stat-percentage" class="text-[12px] font-mono-tabular text-[#a1a1a6] mt-2">0% complete</div>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-[12px] p-4 flex flex-col justify-between gap-2">
+            <span class="text-[12px] text-[#85858b]">Time remaining</span>
+            <div>
+              <div id="stat-remaining-time" class="text-[26px] font-medium text-[#ededed] tabular-nums leading-none">0h 0m</div>
+              <div id="stat-total-runtime" class="text-[12px] font-mono-tabular text-[#a1a1a6] mt-2">of total catalog</div>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-[12px] p-4 flex flex-col justify-between gap-2">
+            <span class="text-[12px] text-[#85858b]">Fast track</span>
+            <div>
+              <div id="stat-fast-track" class="text-[26px] font-medium text-[#ededed] tabular-nums leading-none">0 / 11</div>
+              <div id="stat-fast-track-pct" class="text-[12px] font-mono-tabular text-[#34a86e] mt-2">0% of direct milestones</div>
+            </div>
+          </div>
+
+          <div class="surface-card rounded-[12px] p-4 flex flex-col justify-between gap-2">
+            <span class="text-[12px] text-[#85858b]">Doomsday release</span>
+            <div>
+              <div class="text-[26px] font-medium text-[#ededed] font-mono-tabular leading-none flex items-baseline gap-1">
+                <span id="countdown-days">--</span><span class="text-[14px] text-[#85858b] font-normal">d</span>
+                <span id="countdown-hours">--</span><span class="text-[14px] text-[#85858b] font-normal">h</span>
+                <span id="countdown-mins">--</span><span class="text-[14px] text-[#85858b] font-normal">m</span>
+                <span id="countdown-secs">--</span><span class="text-[14px] text-[#85858b] font-normal">s</span>
+              </div>
+              <div class="text-[12px] font-mono-tabular text-[#a1a1a6] mt-2">Dec 18, 2026 theatrical</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: WATCHLIST TRACKER -->
+        <div id="tab-panel-watchlist" class="tab-content-panel space-y-4">
+          <div class="surface-card rounded-[12px] p-4 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Search Input -->
+              <div class="relative flex-1 min-w-[200px]">
+                <svg class="w-4 h-4 text-[#85858b] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input
+                  type="search"
+                  id="title-search-input"
+                  oninput="window.handleSearch(event)"
+                  placeholder="Search titles or characters"
+                  class="w-full h-9 bg-[#141415] border border-[rgba(237,237,237,0.08)] rounded-[8px] pl-9 pr-3 text-[13px] text-[#ededed] placeholder:text-[#85858b] focus:border-[#34a86e] outline-none ui-transition"
+                />
+              </div>
+
+              <!-- Unwatched Toggle Button -->
+              <button
+                type="button"
+                id="unwatched-toggle-btn"
+                onclick="window.toggleUnwatched()"
+                class="h-9 px-3 rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-[#141415] text-[13px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:border-[rgba(237,237,237,0.16)] flex items-center gap-2 ui-transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Unwatched only</span>
+              </button>
+
+              <!-- Sort Select -->
+              <div class="relative min-w-[190px]">
+                <select
+                  id="sorting-select"
+                  aria-label="Sort order"
+                  onchange="window.setSortOrder(this.value)"
+                  class="w-full h-9 bg-[#141415] border border-[rgba(237,237,237,0.08)] rounded-[8px] px-3 pr-8 text-[13px] text-[#ededed] focus:border-[#34a86e] outline-none cursor-pointer ui-transition">
+                  <option value="release">Release order</option>
+                  <option value="story">Chronological story order</option>
+                  <option value="newest">Newest first</option>
+                  <option value="title">Title A–Z</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div id="filter-buttons-container" class="flex flex-wrap gap-1.5 pt-3 border-t border-[rgba(237,237,237,0.08)]">
+              <!-- Generated by app.js -->
+            </div>
+          </div>
+
+          <div id="watchlist-items-container" class="space-y-2">
+            <!-- Generated by app.js -->
+          </div>
         </div>
-      </div>
 
-      <!-- Watchlist Items Container -->
-      <div id="watchlist-items-container" class="space-y-3">
-        <!-- Watchlist cards generated by app.js -->
-      </div>
+        <!-- TAB 2: FAST TRACK -->
+        <div id="tab-panel-fasttrack" class="tab-content-panel hidden space-y-6">
+          <div id="fasttrack-items-container"></div>
+        </div>
+
+        <!-- TAB 3: DOOMSDAY DOSSIER -->
+        <div id="tab-panel-doomsday" class="tab-content-panel hidden space-y-6">
+          <div id="doomsday-dossier-container"></div>
+        </div>
+
+        <!-- TAB 4: CHARACTERS MATRIX -->
+        <div id="tab-panel-characters" class="tab-content-panel hidden space-y-6">
+          <div id="characters-matrix-container"></div>
+        </div>
+
+        <!-- TAB 5: STUB WALL -->
+        <div id="tab-panel-wall" class="tab-content-panel hidden space-y-6">
+          <div id="stub-wall-container"></div>
+        </div>
+
+        <!-- TAB 6: BADGES -->
+        <div id="tab-panel-badges" class="tab-content-panel hidden space-y-6">
+          <div id="badges-container"></div>
+        </div>
+
+        <!-- TAB 7: COMIC LORE -->
+        <div id="tab-panel-lore" class="tab-content-panel hidden space-y-6">
+          <div id="comic-lore-container"></div>
+        </div>
+
+        <!-- TAB 8: CREATOR -->
+        <div id="tab-panel-creator" class="tab-content-panel hidden space-y-6">
+          <div id="creator-container"></div>
+        </div>
+
+        <!-- Quiet Footer -->
+        <footer class="mt-12 pt-6 border-t border-[rgba(237,237,237,0.08)] flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#85858b] no-print">
+          <div class="flex flex-wrap items-center gap-3">
+            <span>The Road to Doom</span>
+            <span>·</span>
+            <span>Built by <button type="button" onclick="window.switchTab('creator')" class="text-[#a1a1a6] hover:text-[#ededed] underline underline-offset-4">Sarthak Tiwari</button></span>
+            <span>·</span>
+            <button type="button" onclick="window.openBackupModal()" class="text-[#a1a1a6] hover:text-[#ededed]">Export backup</button>
+            <span>·</span>
+            <button type="button" onclick="window.resetAllProgress()" class="text-[#e5484d]/80 hover:text-[#e5484d]">Reset data</button>
+          </div>
+          <a href="https://buymeachai.ezee.li/Sarthakbroke" target="_blank" rel="noopener noreferrer" class="opacity-90 hover:opacity-100 ui-transition">
+            <img src="https://buymeachai.ezee.li/assets/images/buymeachai-button.png" alt="Buy Me A Chai" width="144" class="block rounded-[6px]">
+          </a>
+        </footer>
+      </main>
     </div>
-
-    <!-- TAB 2: FAST TRACK (10 Essential Milestones) -->
-    <div id="tab-panel-fasttrack" class="tab-content-panel hidden space-y-6">
-      <div id="fasttrack-items-container">
-        <!-- Generated by app.js -->
-      </div>
-    </div>
-
-    <!-- TAB 3: DOOMSDAY DOSSIER -->
-    <div id="tab-panel-doomsday" class="tab-content-panel hidden space-y-6">
-      <div id="doomsday-dossier-container">
-        <!-- Generated by app.js -->
-      </div>
-    </div>
-
-    <!-- TAB 4: CHARACTERS MATRIX -->
-    <div id="tab-panel-characters" class="tab-content-panel hidden space-y-6">
-      <div id="characters-matrix-container">
-        <!-- Generated by app.js -->
-      </div>
-    </div>
-
-    <!-- TAB 5: STUB WALL -->
-    <div id="tab-panel-wall" class="tab-content-panel hidden space-y-6">
-      <div id="stub-wall-container">
-        <!-- Generated by app.js -->
-      </div>
-    </div>
-
-    <!-- TAB 6: BADGES -->
-    <div id="tab-panel-badges" class="tab-content-panel hidden space-y-6">
-      <div id="badges-container">
-        <!-- Generated by app.js -->
-      </div>
-    </div>
-
-    <!-- TAB 7: COMIC LORE -->
-    <div id="tab-panel-lore" class="tab-content-panel hidden space-y-6">
-      <div id="comic-lore-container">
-        <!-- Generated by app.js -->
-      </div>
-    </div>
-
-    <!-- TAB 8: CREATOR & SUPPORT -->
-    <div id="tab-panel-creator" class="tab-content-panel hidden space-y-6">
-      <div id="creator-container">
-        <!-- Generated by app.js -->
-      </div>
-    </div>
-
-    <!-- Footer -->
-    <footer class="mt-16 pt-8 border-t border-[var(--doom-border)] text-center text-xs text-[var(--doom-muted)] space-y-4">
-      <div class="flex flex-col items-center justify-center gap-2">
-        <a href="https://buymeachai.ezee.li/Sarthakbroke" target="_blank" rel="noopener noreferrer" class="inline-block transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-amber-500/20 rounded-xl overflow-hidden">
-          <img src="https://buymeachai.ezee.li/assets/images/buymeachai-button.png" alt="Buy Me A Chai" width="200" class="block">
-        </a>
-        <p class="text-[11px] text-[var(--doom-muted)] mt-1">
-          Created with passion by <button onclick="window.switchTab('creator')" class="text-green-400 font-semibold hover:underline">Sarthak Tiwari</button> (14-year-old teen developer)
-        </p>
-      </div>
-
-      <p class="font-medium text-emerald-400/80">
-        THE ROAD TO DOOM • Master MCU & Multiverse Preparation Engine
-      </p>
-      <p>
-        Curated for fans preparing for <strong>Avengers: Doomsday</strong> and <strong>Secret Wars</strong>.
-      </p>
-      <div class="pt-2 flex justify-center gap-4 text-[11px]">
-        <button onclick="window.openBackupModal()" class="text-green-400 hover:underline">Export / Backup Data</button>
-        <span>•</span>
-        <button onclick="window.resetAllProgress()" class="text-red-400/80 hover:underline">Reset Watchlist</button>
-      </div>
-    </footer>
-
   </div>
 
   <!-- VIDEO TRAILER MODAL -->
-  <div id="trailer-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
-    <div class="doom-card rounded-2xl border border-green-500/60 w-full max-w-3xl overflow-hidden bg-black shadow-2xl">
-      <div class="flex items-center justify-between p-4 border-b border-[var(--doom-border)] bg-[var(--doom-dark)]">
-        <h4 id="trailer-modal-title" class="font-bold text-sm text-green-300">Marvel Trailer</h4>
-        <button onclick="window.closeTrailerModal()" class="text-[var(--doom-muted)] hover:text-white p-1 rounded-lg">
-          ✕
+  <div id="trailer-modal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
+    <div class="surface-card rounded-[16px] w-full max-w-3xl overflow-hidden bg-[#19191b]">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[rgba(237,237,237,0.08)]">
+        <h4 id="trailer-modal-title" class="text-[14px] font-medium text-[#ededed]">Trailer</h4>
+        <button type="button" onclick="window.closeTrailerModal()" class="p-1.5 rounded-[6px] text-[#85858b] hover:text-[#ededed]" aria-label="Close trailer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
-      <div class="aspect-video w-full">
+      <div class="aspect-video w-full bg-black">
         <iframe id="trailer-iframe" src="" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
     </div>
   </div>
 
   <!-- STUB EDITOR MODAL -->
-  <div id="stub-editor-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div id="stub-editor-content" class="w-full">
-      <!-- Injected by app.js -->
-    </div>
+  <div id="stub-editor-modal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
+    <div id="stub-editor-content" class="w-full max-w-md"></div>
   </div>
 
   <!-- BACKUP & RESTORE MODAL -->
-  <div id="backup-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="doom-card rounded-2xl p-6 border border-green-500/50 max-w-lg w-full bg-[var(--doom-bg)]">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="doom-display text-xl font-bold text-green-400">Backup & Restore Progress</h3>
-        <button onclick="window.closeBackupModal()" class="text-[var(--doom-muted)] hover:text-white">✕</button>
+  <div id="backup-modal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
+    <div class="surface-card rounded-[16px] p-6 max-w-lg w-full bg-[#19191b]">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-[18px] font-medium text-[#ededed]">Backup and restore</h3>
+        <button type="button" onclick="window.closeBackupModal()" class="p-1.5 rounded-[6px] text-[#85858b] hover:text-[#ededed]" aria-label="Close modal">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
-      <p class="text-xs text-[var(--doom-muted)] mb-4">Copy your progress JSON string to save it anywhere or paste previous backup to restore your watchlist and ratings.</p>
+      <p class="text-[13px] text-[#a1a1a6] mb-4">Copy your saved JSON state or paste an earlier export to restore your watchlist and ticket stubs.</p>
 
-      <textarea id="backup-json-textarea" rows="8" class="w-full font-mono text-[11px] bg-[var(--doom-card)] border border-[var(--doom-border)] rounded-lg p-3 text-emerald-300 focus:border-green-500 outline-none mb-4"></textarea>
+      <textarea id="backup-json-textarea" rows="8" class="w-full font-mono-tabular text-[12px] bg-[#141415] border border-[rgba(237,237,237,0.08)] rounded-[8px] p-3 text-[#ededed] focus:border-[#34a86e] outline-none mb-4"></textarea>
 
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <button onclick="window.copyBackupJson()" class="px-4 py-2 bg-[var(--doom-dark)] border border-green-600/50 hover:border-green-400 text-xs font-semibold rounded-lg text-emerald-300">
-          📋 Copy to Clipboard
+        <button type="button" onclick="window.copyBackupJson()" class="h-9 px-3.5 rounded-[8px] bg-[#232325] border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] text-[13px] font-medium text-[#ededed] ui-transition">
+          Copy JSON
         </button>
         <div class="flex gap-2">
-          <button onclick="window.closeBackupModal()" class="px-4 py-2 text-xs text-[var(--doom-muted)] hover:text-white">Cancel</button>
-          <button onclick="window.restoreBackupJson()" class="px-5 py-2 bg-green-600 hover:bg-green-500 text-xs font-bold text-white rounded-lg">Restore Backup</button>
+          <button type="button" onclick="window.closeBackupModal()" class="h-9 px-3.5 rounded-[8px] text-[13px] text-[#a1a1a6] hover:text-[#ededed]">Cancel</button>
+          <button type="button" onclick="window.restoreBackupJson()" class="h-9 px-4 rounded-[8px] bg-[#ededed] hover:bg-white text-[13px] font-medium text-[#141415] ui-transition">Restore</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Application Scripts -->
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
