@@ -610,8 +610,8 @@
           </div>
 
           <div class="pt-2 flex flex-wrap items-center gap-3">
-            <a href="https://buymeachai.ezee.li/Sarthakbroke" target="_blank" rel="noopener noreferrer" class="inline-block opacity-95 hover:opacity-100 ui-transition">
-              <img src="https://buymeachai.ezee.li/assets/images/buymeachai-button.png" alt="Buy Me A Chai" width="180" class="block rounded-[8px]">
+            <a href="https://buymeachai.ezee.li/Sarthakbroke" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-2.5 py-1 rounded-[8px] bg-[#19191b] border border-[rgba(237,237,237,0.16)] hover:border-[rgba(237,237,237,0.28)] ui-transition">
+              <img src="https://buymeachai.ezee.li/assets/images/buymeachai-button.png" alt="Buy Me A Chai" width="168" class="block">
             </a>
             <a href="https://github.com/Sarthakfullstack/Doomsdaywatch" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 rounded-[8px] bg-[#232325] border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] text-[13px] font-medium text-[#ededed] inline-flex items-center ui-transition">
               Star on GitHub
