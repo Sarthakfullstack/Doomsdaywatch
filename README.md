@@ -1,6 +1,6 @@
 # The Road to Doom
 
-A focused MCU and multiverse watch tracker for viewers preparing for **Avengers: Doomsday** (December 18, 2026) and **Avengers: Secret Wars**.
+A focused MCU and multiverse watch tracker for viewers watching **Avengers: Doomsday** (in theaters December 18, 2026) and preparing for **Avengers: Secret Wars** (December 17, 2027).
 
 Live site: [doomsdaywatch.lol](https://doomsdaywatch.lol/)
 
@@ -10,9 +10,9 @@ Live site: [doomsdaywatch.lol](https://doomsdaywatch.lol/)
 
 Most MCU watchlists include dozens of unrelated spin-off series alongside core films. The Road to Doom keeps all theatrical MCU releases, key legacy crossovers, and only the narratively required series so viewers can track what matters without filler.
 
-### Included Catalog (64 Titles)
+### Included Catalog (65 Titles)
 
-- **MCU Films (39):** All theatrical releases from *Iron Man* (2008) through *The Fantastic Four: First Steps* (2025), *Spider-Man: Brand New Day* (2026), and *Avengers: Doomsday* (2026).
+- **MCU Films (40):** All theatrical releases from *Iron Man* (2008) through Phase 6 (*The Fantastic Four: First Steps*, *Spider-Man: Brand New Day*, *Avengers: Doomsday*, and the upcoming *Avengers: Secret Wars*).
 - **Required Series (7):**
   - *Loki* (Seasons 1 & 2) — TVA, Sacred Timeline, and God of Stories Loki
   - *WandaVision* (Season 1) — Scarlet Witch awakening, Darkhold, and White Vision
@@ -28,8 +28,8 @@ Most MCU watchlists include dozens of unrelated spin-off series alongside core f
 ## Features
 
 - **Release & Chronological Sorting:** Switch between theatrical release order (grouped by era or phase) and chronological story order with side-quest blocks before *No Way Home* and *Deadpool & Wolverine*.
-- **Fast Track (11 Milestones) & Official Countdown Filter:** Dedicated timeline view for the direct narrative spine, plus a one-click filter for Disney+'s official *Countdown to Doomsday* collection.
-- **Live Telemetry & Countdown:** Real-time countdown to December 18, 2026 alongside remaining runtime and completion tracking.
+- **Fast Track (12 Milestones) & Official Countdown Filter:** Dedicated timeline view for the direct narrative spine through *Avengers: Doomsday*, plus a one-click filter for Disney+'s official *Countdown to Doomsday* collection.
+- **Live Telemetry & Countdown:** Displays *Doomsday* theatrical status alongside a live countdown to *Avengers: Secret Wars* (December 17, 2027), remaining runtime, and completion tracking.
 - **Stub Wall:** Generates printable ticket stubs for watched titles with custom ratings, watch dates, and notes.
 - **Badges, Character Dossiers & Comic Lore:** 12 achievement badges, *Doomsday* character briefings, *Secret Wars* (1984 / 2015) background, and a spoiler-blur toggle.
 - **Local Persistence & Audio:** Saves state in `localStorage` with JSON export/import and synthesized Web Audio feedback.

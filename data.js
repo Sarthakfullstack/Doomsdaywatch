@@ -3,7 +3,8 @@
 
 window.DOOM_DATA = {
   // Config & Constants
-  targetReleaseDate: "2026-12-18T00:00:00Z", // Avengers: Doomsday Release Date
+  doomsdayReleaseDate: "2026-12-18T00:00:00Z", // Avengers: Doomsday Theatrical Release
+  targetReleaseDate: "2027-12-17T00:00:00Z", // Avengers: Secret Wars Release Date
   movieTitle: "Avengers: Doomsday",
   directors: ["Anthony Russo", "Joe Russo"],
   writers: ["Stephen McFeely", "Michael Waldron"],
@@ -1296,7 +1297,7 @@ window.DOOM_DATA = {
       title: "Avengers: Doomsday",
       year: 2026,
       releaseDate: "2026-12-18",
-      runtime: 165,
+      runtime: 150,
       type: "movie",
       universe: "mcu",
       phase: "Phase 6",
@@ -1305,15 +1306,35 @@ window.DOOM_DATA = {
       essential: true,
       officialCountdown: false,
       trailerUrl: "https://www.youtube.com/embed/-JrbS8ZpTFQ",
-      synopsis: "The Avengers, New Avengers, Fantastic Four, Wakandans, and original X-Men collide across dying realities as Robert Downey Jr.'s Victor Von Doom unleashes a multiversal war.",
-      doomConnection: "THE DESTINATION (Releases December 18, 2026). Leads directly into Avengers: Secret Wars (2027).",
-      postCredits: "The Final Incursion forges Battleworld.",
-      keyCharacters: ["Victor Von Doom (RDJ)", "Steve Rogers", "Reed Richards", "Sam Wilson", "Thor", "Loki", "Sentry", "Yelena Belova", "Professor X", "Magneto"],
+      synopsis: "Heroes from Earth-616, the Fantastic Four's universe, and the legacy X-Men timeline collide as Victor Von Doom initiates the collapse of the multiverse and reshapes reality into Battleworld.",
+      doomConnection: "Now in theaters (released December 18, 2026; 150 min standard, 151–153 min Infinity Vision / PLF). Bridges directly into Avengers: Secret Wars.",
+      postCredits: "Opening tribute honors the late Sir Patrick Stewart. Mid-credits: an Earth-1438 Iron Man variant (RDJ) arrives on Battleworld retaining memories of the collapsed multiverse. Final Infinity Vision / PLF stinger: an army of Red Hulks rides prehistoric beasts in the Savage Land.",
+      keyCharacters: ["Victor Von Doom (RDJ)", "Steve Rogers", "Reed Richards", "Sam Wilson", "Thor", "Loki", "Sentry", "Yelena Belova", "Professor X", "Magneto", "Cyclops", "Spider-Man"],
       incursionRisk: "Universal Collapse / Battleworld"
+    },
+    {
+      id: "avengers-secret-wars-2027",
+      title: "Avengers: Secret Wars",
+      year: 2027,
+      releaseDate: "2027-12-17",
+      runtime: 165,
+      type: "movie",
+      universe: "mcu",
+      phase: "Phase 6",
+      saga: "Multiverse Saga",
+      storyOrder: 47,
+      essential: true,
+      officialCountdown: false,
+      trailerUrl: "",
+      synopsis: "The grand finale of Phase 6 and the Multiverse Saga. Surviving heroes across shattered realities converge on Battleworld to confront Doctor Doom.",
+      doomConnection: "NEXT CHAPTER (Releases December 17, 2027). Direct sequel to Avengers: Doomsday directed by Anthony and Joe Russo.",
+      postCredits: "Pending release",
+      keyCharacters: ["Victor Von Doom (RDJ)", "Reed Richards", "Steve Rogers", "Sam Wilson", "Spider-Man", "Thor", "Loki"],
+      incursionRisk: "Battleworld"
     }
   ],
 
-  // Fast Track Short Road to Doom (11 Pure Direct Narrative Milestones)
+  // Fast Track Short Road to Doom (12 Core Narrative Milestones through Doomsday)
   shortRoadIds: [
     "avengers-infinity-war-2018",
     "avengers-endgame-2019",
@@ -1325,7 +1346,8 @@ window.DOOM_DATA = {
     "captain-america-brave-new-world-2025",
     "thunderbolts-2025",
     "fantastic-four-first-steps-2025",
-    "visionquest-2026"
+    "visionquest-2026",
+    "avengers-doomsday-2026"
   ],
 
   // Multiverse Character Dossiers
@@ -1336,7 +1358,7 @@ window.DOOM_DATA = {
       actor: "Robert Downey Jr.",
       universe: "Earth-828 (Fantastic Four Retro-Future) / Latveria",
       affiliation: "Monarch of Latveria / Sovereign of Battleworld",
-      status: "Reawakened Scarlet Witch in VisionQuest",
+      status: "Central antagonist in Avengers: Doomsday",
       comicHistory: "Monarch of Latveria, supreme master of both advanced scientific engineering and ancient dark sorcery. In Jonathan Hickman's 2015 Secret Wars, Doom harnessed the power of the Molecule Man and the Beyonders to save the remnants of colliding realities, fashioning himself into 'God Emperor Doom' on Battleworld.",
       mcuRole: "Portrayed by Robert Downey Jr., Doom debuts visiting Franklin Richards in Fantastic Four: First Steps and reawakens Wanda Maximoff in VisionQuest to reshape colliding realities under his supreme rule.",
       threatLevel: "Omega / God Tier",
@@ -1384,7 +1406,7 @@ window.DOOM_DATA = {
       actor: "Chris Evans",
       universe: "Earth-616 / Branched Timeline",
       affiliation: "Original Avengers",
-      status: "Confirmed Returning in Avengers: Doomsday",
+      status: "Featured in Avengers: Doomsday",
       comicHistory: "The Sentinel of Liberty who led Earth's Mightiest Heroes against Thanos and through Secret Wars.",
       mcuRole: "After returning the Infinity Stones and living out his life with Peggy Carter, Steve Rogers makes a shock return in Avengers: Doomsday as multiversal timelines collapse.",
       threatLevel: "Tactical Legend",
@@ -1420,7 +1442,7 @@ window.DOOM_DATA = {
       actor: "Patrick Stewart, Ian McKellen, James Marsden, Kelsey Grammer",
       universe: "Earth-10005 / Alternate Mutant Reality",
       affiliation: "X-Men / Brotherhood",
-      status: "Detected Monica Rambeau; Confirmed for Doomsday",
+      status: "Appeared in Avengers: Doomsday (Earth-10005 crossover)",
       comicHistory: "The leaders of mutantkind who survive alongside Earth-616 heroes during the final Incursion.",
       mcuRole: "Anchored by Kelsey Grammer's Beast in The Marvels post-credits scene, the classic Fox X-Men ensemble collides directly with Earth-616 in Avengers: Doomsday.",
       threatLevel: "Omega Mutants",
@@ -1485,7 +1507,7 @@ window.DOOM_DATA = {
     {
       id: "the-short-road",
       title: "DOOM EXPRESS",
-      description: "Complete all 11 direct narrative milestones on the Fast Track Road to Doom.",
+      description: "Complete all 12 core milestones through Avengers: Doomsday.",
       category: "Core",
       icon: "flame",
       condition: (state) => {

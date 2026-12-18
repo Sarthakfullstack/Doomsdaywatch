@@ -65,19 +65,19 @@
   const VIEW_META = {
     watchlist: {
       title: "Watchlist",
-      subtitle: "All MCU films, legacy crossovers, and required multiverse series ahead of Avengers: Doomsday",
+      subtitle: "All MCU films, legacy crossovers, and required multiverse series through Avengers: Doomsday",
     },
     fasttrack: {
       title: "Fast track",
-      subtitle: "Direct narrative spine covering the core multiverse and Doctor Doom setup",
+      subtitle: "Direct narrative spine covering the core multiverse setup and Avengers: Doomsday",
     },
     doomsday: {
       title: "Doomsday dossier",
-      subtitle: "Production overview, official teaser, and multiversal incursion briefing",
+      subtitle: "Theatrical release overview, cast breakdown, reception, and Secret Wars setup",
     },
     characters: {
       title: "Characters",
-      subtitle: "Key heroes, variants, and antagonists converging in Avengers: Doomsday",
+      subtitle: "Key heroes, variants, and antagonists featured in Avengers: Doomsday",
     },
     wall: {
       title: "Stub wall",
@@ -236,11 +236,13 @@
     }
   };
 
-  // --- COUNTDOWN ENGINE ---
+  // --- COUNTDOWN ENGINE (Secret Wars countdown + Doomsday live status) ---
   function updateCountdown() {
     const target = new Date(window.DOOM_DATA.targetReleaseDate).getTime();
+    const doomsdayStart = new Date(window.DOOM_DATA.doomsdayReleaseDate || "2026-12-18T00:00:00Z").getTime();
     const now = new Date().getTime();
     const diff = target - now;
+    const doomsdayReleased = now >= doomsdayStart;
 
     const daysEl = document.getElementById("countdown-days");
     const hoursEl = document.getElementById("countdown-hours");
@@ -250,14 +252,19 @@
     const mobileChip = document.getElementById("mobile-countdown-chip");
     const daysBanner = document.getElementById("doomsday-days-banner");
 
+    if (daysBanner) {
+      daysBanner.innerText = doomsdayReleased
+        ? "Doomsday in theaters · Dec 18, 2026"
+        : "Release: Dec 18, 2026";
+    }
+
     if (diff <= 0) {
       if (daysEl) daysEl.innerText = "00";
       if (hoursEl) hoursEl.innerText = "00";
       if (minsEl) minsEl.innerText = "00";
       if (secsEl) secsEl.innerText = "00";
-      if (sidebarInline) sidebarInline.innerText = "In theaters";
-      if (mobileChip) mobileChip.innerText = "Released";
-      if (daysBanner) daysBanner.innerText = "Avengers: Doomsday is in theaters";
+      if (sidebarInline) sidebarInline.innerText = "Secret Wars out";
+      if (mobileChip) mobileChip.innerText = "In theaters";
       return;
     }
 
@@ -275,9 +282,8 @@
     if (hoursEl) hoursEl.innerText = hStr;
     if (minsEl) minsEl.innerText = mStr;
     if (secsEl) secsEl.innerText = sStr;
-    if (sidebarInline) sidebarInline.innerText = `${days}d ${hStr}h ${mStr}m`;
-    if (mobileChip) mobileChip.innerText = `${days}d left`;
-    if (daysBanner) daysBanner.innerText = `${days} days until release`;
+    if (sidebarInline) sidebarInline.innerText = `SW ${days}d ${hStr}h`;
+    if (mobileChip) mobileChip.innerText = doomsdayReleased ? "Doomsday out" : `${days}d left`;
   }
 
   // --- PROGRESS CALCULATOR ---
@@ -587,7 +593,7 @@
 
           <div class="space-y-3 text-[14px] text-[#a1a1a6] leading-[1.6]">
             <p>
-              I am Sarthak Tiwari, a 14-year-old student and developer. I built <span class="text-[#ededed]">The Road to Doom</span> to give Marvel fans a focused watchlist ahead of Avengers: Doomsday without forcing viewers through dozens of unrelated spin-offs.
+              I am Sarthak Tiwari, a 14-year-old student and developer. I built <span class="text-[#ededed]">The Road to Doom</span> to give Marvel fans a focused watchlist for Avengers: Doomsday and Secret Wars without forcing viewers through dozens of unrelated spin-offs.
             </p>
             <p>
               Every theatrical MCU film, the legacy Spider-Verse and Fox X-Men entries, and only the narratively required series (such as Loki, WandaVision, Agatha All Along, and VisionQuest) are indexed with release order, chronological order, Web Audio synthesis, and ticket stub archiving.
@@ -748,7 +754,7 @@
       }
       if (it.year <= 2007) return "Pre-MCU legacy era (2000–2007)";
       if (it.year <= 2019) return "Infinity Saga era (2008–2019)";
-      return "Multiverse Saga era (2020–2026)";
+      return "Multiverse Saga era (2020–2027)";
     }
 
     let html = "";
@@ -1036,11 +1042,17 @@
       <div class="space-y-6">
         <!-- Key Specs -->
         <div class="surface-card rounded-[12px] p-6 space-y-5">
-          <div>
-            <h2 class="text-[22px] font-medium text-[#ededed]">Avengers: Doomsday</h2>
-            <p class="text-[13px] text-[#a1a1a6] mt-1">
-              Directed by Anthony and Joe Russo · Written by Stephen McFeely and Michael Waldron · Marvel Studios
-            </p>
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="text-[22px] font-medium text-[#ededed]">Avengers: Doomsday</h2>
+              <p class="text-[13px] text-[#a1a1a6] mt-1">
+                Directed by Anthony and Joe Russo · Written by Stephen McFeely and Michael Waldron · Marvel Studios
+              </p>
+            </div>
+            <span class="text-[12px] font-mono-tabular px-2.5 py-1 rounded-[6px] bg-[#232325] border border-[rgba(52,168,110,0.4)] text-[#4cc38a] flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#34a86e]"></span>
+              In theaters
+            </span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[rgba(237,237,237,0.08)]">
@@ -1049,27 +1061,27 @@
               <span class="text-[14px] font-medium text-[#ededed] font-mono-tabular mt-0.5 block">Dec 18, 2026</span>
             </div>
             <div>
+              <span class="block text-[12px] text-[#85858b]">Runtime</span>
+              <span class="text-[14px] font-medium text-[#ededed] font-mono-tabular mt-0.5 block">150 min (153 PLF)</span>
+            </div>
+            <div>
               <span class="block text-[12px] text-[#85858b]">Antagonist</span>
-              <span class="text-[14px] font-medium text-[#ededed] mt-0.5 block">Victor Von Doom</span>
+              <span class="text-[14px] font-medium text-[#ededed] mt-0.5 block">Victor Von Doom (RDJ)</span>
             </div>
             <div>
-              <span class="block text-[12px] text-[#85858b]">Lead portrayal</span>
-              <span class="text-[14px] font-medium text-[#ededed] mt-0.5 block">Robert Downey Jr.</span>
-            </div>
-            <div>
-              <span class="block text-[12px] text-[#85858b]">Follow-up</span>
-              <span class="text-[14px] font-medium text-[#ededed] mt-0.5 block">Secret Wars (2027)</span>
+              <span class="block text-[12px] text-[#85858b]">Next chapter</span>
+              <span class="text-[14px] font-medium text-[#ededed] font-mono-tabular mt-0.5 block">Secret Wars · Dec 17, 2027</span>
             </div>
           </div>
         </div>
 
         <!-- Trailer Section -->
         <div class="surface-card rounded-[12px] p-5 space-y-3">
-          <h3 class="text-[14px] font-medium text-[#ededed]">Official teaser trailer</h3>
+          <h3 class="text-[14px] font-medium text-[#ededed]">Official trailer</h3>
           <div class="aspect-video w-full overflow-hidden rounded-[8px] border border-[rgba(237,237,237,0.08)] bg-black">
             <iframe
               src="https://www.youtube-nocookie.com/embed/-JrbS8ZpTFQ?rel=0"
-              title="Avengers: Doomsday teaser"
+              title="Avengers: Doomsday trailer"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
               class="h-full w-full">
@@ -1077,26 +1089,26 @@
           </div>
         </div>
 
-        <!-- Briefing Cards -->
+        <!-- Release Briefing & Spoiler-Guarded Breakdown -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="surface-card p-5 rounded-[12px] space-y-2">
-            <h4 class="text-[15px] font-medium text-[#ededed]">Victor Von Doom</h4>
+            <h4 class="text-[15px] font-medium text-[#ededed]">Theatrical reception</h4>
             <p class="text-[13px] text-[#a1a1a6] leading-[1.6]">
-              Robert Downey Jr. returns as Latverian monarch Victor Von Doom, uniting science and sorcery across Earth-828 and Earth-616 after visiting Franklin Richards in First Steps and reawakening Wanda Maximoff in VisionQuest.
+              Opened globally on December 18, 2026 (with December 17 previews in India and international markets). Reviews praise Robert Downey Jr.'s Doctor Doom and the multi-universe crossover scale while noting the heavy setup load ahead of Secret Wars.
             </p>
           </div>
 
           <div class="surface-card p-5 rounded-[12px] space-y-2">
-            <h4 class="text-[15px] font-medium text-[#ededed]">Multiversal incursions</h4>
-            <p class="text-[13px] text-[#a1a1a6] leading-[1.6]">
-              Introduced in Multiverse of Madness and Loki, excessive dimensional crossings erode the barrier between realities. When two universes touch, their Earths collide until both are destroyed or merged.
+            <h4 class="text-[15px] font-medium text-[#ededed]">Mid-credits &amp; Secret Wars</h4>
+            <p class="text-[13px] text-[#a1a1a6] leading-[1.6] spoiler-text">
+              The credits open with a dedicated tribute to Sir Patrick Stewart. A mid-credits scene brings an Earth-1438 Iron Man variant (RDJ) onto Battleworld with memories of the collapsed multiverse, setting up Doom vs. Stark in Secret Wars.
             </p>
           </div>
 
           <div class="surface-card p-5 rounded-[12px] space-y-2">
-            <h4 class="text-[15px] font-medium text-[#ededed]">From Kang to Doom</h4>
-            <p class="text-[13px] text-[#a1a1a6] leading-[1.6]">
-              Originally announced as The Kang Dynasty, Marvel Studios pivoted following Jonathan Majors' departure, bringing back the Russo Brothers and Robert Downey Jr. to center the saga on Doctor Doom.
+            <h4 class="text-[15px] font-medium text-[#ededed]">Infinity Vision stinger</h4>
+            <p class="text-[13px] text-[#a1a1a6] leading-[1.6] spoiler-text">
+              Exclusive to Infinity Vision and select PLF screenings, a brief final post-credits shot shows an army of Red Hulks riding prehistoric creatures (including Devil Dinosaur) inside the Savage Land region of Battleworld.
             </p>
           </div>
         </div>
