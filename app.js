@@ -609,9 +609,12 @@
             </p>
           </div>
 
-          <div class="pt-2">
+          <div class="pt-2 flex flex-wrap items-center gap-3">
             <a href="https://buymeachai.ezee.li/Sarthakbroke" target="_blank" rel="noopener noreferrer" class="inline-block opacity-95 hover:opacity-100 ui-transition">
               <img src="https://buymeachai.ezee.li/assets/images/buymeachai-button.png" alt="Buy Me A Chai" width="180" class="block rounded-[8px]">
+            </a>
+            <a href="https://github.com/Sarthakfullstack/Doomsdaywatch" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 rounded-[8px] bg-[#232325] border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] text-[13px] font-medium text-[#ededed] inline-flex items-center ui-transition">
+              Star on GitHub
             </a>
           </div>
         </div>
@@ -1545,6 +1548,36 @@
       renderActiveTab();
       showToast("Watchlist progress reset");
     }
+  };
+
+  window.shareProgress = async function () {
+    const total = window.DOOM_DATA.items.length;
+    const watched = state.watchedIds.length;
+    const shortTotal = window.DOOM_DATA.shortRoadIds.length;
+    const shortWatched = window.DOOM_DATA.shortRoadIds.filter((id) => state.watchedIds.includes(id)).length;
+    const pct = total > 0 ? Math.round((watched / total) * 100) : 0;
+
+    const text = `The Road to Doom: ${watched}/${total} watched (${pct}%), ${shortWatched}/${shortTotal} Fast Track milestones complete — https://doomsdaywatch.lol/`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "The Road to Doom — Watchlist Progress",
+          text,
+          url: "https://doomsdaywatch.lol/",
+        });
+        return;
+      } catch (e) {}
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Progress link copied to clipboard");
+        return;
+      } catch (e) {}
+    }
+    showToast("Share: https://doomsdaywatch.lol/");
   };
 
   // --- TOAST NOTIFICATIONS ---

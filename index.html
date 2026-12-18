@@ -5,7 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
   <title>The Road to Doom — MCU &amp; Multiverse Watch Tracker</title>
   <link rel="icon" type="image/png" href="favicon.png"/>
-  <meta name="description" content="Release and chronological MCU watch tracker, essential multiverse series, and comic lore dossier for Avengers: Doomsday."/>
+  <link rel="canonical" href="https://doomsdaywatch.lol/"/>
+  <meta name="description" content="Release and chronological MCU watch tracker, essential multiverse series, collectible ticket stubs, and Secret Wars countdown after Avengers: Doomsday."/>
+  <meta name="theme-color" content="#141415"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://doomsdaywatch.lol/"/>
+  <meta property="og:title" content="The Road to Doom — MCU &amp; Multiverse Watch Tracker"/>
+  <meta property="og:description" content="All 40 MCU films, legacy Spider-Verse and Fox X-Men crossovers, and 7 required multiverse series. Built for Avengers: Doomsday and Secret Wars."/>
+  <meta property="og:image" content="https://doomsdaywatch.lol/favicon.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="The Road to Doom — MCU &amp; Multiverse Watch Tracker"/>
+  <meta name="twitter:description" content="Filler-free MCU watchlist, chronological story order, ticket stub wall, and Secret Wars countdown."/>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "The Road to Doom",
+      "url": "https://doomsdaywatch.lol/",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Web",
+      "description": "MCU and multiverse watch tracker, chronological guide, and ticket stub archive for Avengers: Doomsday and Avengers: Secret Wars.",
+      "author": {
+        "@type": "Person",
+        "name": "Sarthak Tiwari",
+        "url": "https://github.com/Sarthakfullstack"
+      }
+    }
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="styles.css"/>
@@ -175,9 +201,15 @@
             <h1 id="page-view-title" class="text-[28px] sm:text-[32px] font-medium text-[#ededed] leading-[1.15] tracking-[-0.015em]">Watchlist</h1>
             <p id="page-view-subtitle" class="text-[14px] text-[#a1a1a6] mt-1">All MCU films, legacy crossovers, and required multiverse series through Avengers: Doomsday</p>
           </div>
-          <div class="flex items-center gap-2 text-[12px] font-mono-tabular text-[#85858b]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#34a86e]"></span>
-            <span id="doomsday-days-banner">Doomsday in theaters · Dec 18, 2026</span>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 text-[12px] font-mono-tabular text-[#85858b]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#34a86e]"></span>
+              <span id="doomsday-days-banner">Doomsday in theaters · Dec 18, 2026</span>
+            </div>
+            <button type="button" onclick="window.shareProgress()" class="h-8 px-3 rounded-[8px] bg-[#19191b] border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] text-[12px] font-medium text-[#ededed] flex items-center gap-1.5 ui-transition no-print">
+              <svg class="w-3.5 h-3.5 text-[#85858b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+              <span>Share progress</span>
+            </button>
           </div>
         </div>
 
@@ -317,11 +349,13 @@
             <span>·</span>
             <span>Built by <button type="button" onclick="window.switchTab('creator')" class="text-[#a1a1a6] hover:text-[#ededed] underline underline-offset-4">Sarthak Tiwari</button></span>
             <span>·</span>
+            <a href="https://github.com/Sarthakfullstack/Doomsdaywatch" target="_blank" rel="noopener noreferrer" class="text-[#a1a1a6] hover:text-[#ededed]">GitHub</a>
+            <span>·</span>
             <button type="button" onclick="window.openBackupModal()" class="text-[#a1a1a6] hover:text-[#ededed]">Export backup</button>
             <span>·</span>
             <button type="button" onclick="window.resetAllProgress()" class="text-[#e5484d]/80 hover:text-[#e5484d]">Reset data</button>
           </div>
-          <a href="https://buymeachai.ezee.li/Sarthakbroke" target="_blank" rel="noopener noreferrer" class="opacity-90 hover:opacity-100 ui-transition">
+          <a href="https://buymeachai.ezee.li/Sarthakbroke" target="_blank" rel="noopener noreferrer" class="opacity-95 hover:opacity-100 ui-transition">
             <img src="https://buymeachai.ezee.li/assets/images/buymeachai-button.png" alt="Buy Me A Chai" width="144" class="block rounded-[6px]">
           </a>
         </footer>
